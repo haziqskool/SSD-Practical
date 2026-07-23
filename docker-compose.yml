@@ -10,6 +10,15 @@ services:
       - ./nginx/certs:/etc/nginx/certs:ro
       - ./nginx/html:/usr/share/nginx/html:ro
     restart: unless-stopped
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    container_name: ssd-backend
+    expose:
+      - "3001"
+    restart: unless-stopped
 
   git-server:
     build: ./git-server
