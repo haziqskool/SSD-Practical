@@ -65,7 +65,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Trivy scan - project dependencies
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -73,7 +73,7 @@ jobs:
           exit-code: 1
 
       - name: Trivy scan - nginx image
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: nginx:alpine
@@ -81,7 +81,7 @@ jobs:
           exit-code: 0
 
       - name: Trivy scan - backend image
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: node:20-alpine
@@ -89,7 +89,7 @@ jobs:
           exit-code: 0
 
       - name: Trivy scan - mysql image
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: mysql:8.0
