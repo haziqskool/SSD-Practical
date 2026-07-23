@@ -1,30 +1,31 @@
 const form = document.getElementById("searchForm");
+const searchInput = document.getElementById("search");
+const message = document.getElementById("message");
+
+/*
+  Allow only:
+
+  letters
+  numbers
+  spaces
+  underscore
+  hyphen
+
+  1-50 characters
+*/
+
+const regex = /^[A-Za-z0-9 _-]{1,50}$/;
 
 form.addEventListener("submit", async function(e){
 
     e.preventDefault();
 
-    const search = document.getElementById("search").value.trim();
-
-    /*
-      Allow only:
-
-      letters
-      numbers
-      spaces
-      underscore
-      hyphen
-
-      1-50 characters
-    */
-
-    const regex = /^[A-Za-z0-9 _-]{1,50}$/;
+    const search = searchInput.value.trim();
 
     if(!regex.test(search))
     {
-        document.getElementById("message").innerHTML =
-        "Invalid search term.";
-
+        searchInput.value = "";
+        message.textContent = "Invalid search term.";
         return;
     }
 
@@ -44,7 +45,13 @@ form.addEventListener("submit", async function(e){
 
     const result = await response.json();
 
-    document.getElementById("message").innerHTML =
-        result.message;
+    if(!response.ok)
+    {
+        searchInput.value = "";
+        message.textContent = result.message;
+        return;
+    }
+
+    window.location.href = "results.html?term=" + encodeURIComponent(search);
 
 });
