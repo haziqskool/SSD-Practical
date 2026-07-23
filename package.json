@@ -3,9 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "lint:security": "eslint . --max-warnings 0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.47.0"
+    "@playwright/test": "^1.47.0",
+    "eslint": "^10.7.0",
+    "eslint-plugin-security": "^4.0.1",
+    "globals": "^17.7.0"
   }
 }
