@@ -1,5 +1,7 @@
 nginx/certs/*.key
 nginx/certs/*.crt
+git-server/client_key/
+git-server/authorized_keys
 node_modules/
 playwright-report/
 test-results/

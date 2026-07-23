@@ -10,3 +10,18 @@ services:
       - ./nginx/certs:/etc/nginx/certs:ro
       - ./nginx/html:/usr/share/nginx/html:ro
     restart: unless-stopped
+
+  git-server:
+    build: ./git-server
+    container_name: ssd-git-server
+    ports:
+      - "2222:22"
+    volumes:
+      - ./git-server/authorized_keys:/config/authorized_keys:ro
+      - git_repos:/home/git/repos
+      - ssh_host_keys:/etc/ssh/keys
+    restart: unless-stopped
+
+volumes:
+  git_repos:
+  ssh_host_keys:
